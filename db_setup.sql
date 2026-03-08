@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS contact_submissions (
 -- Insert default admin user only if it doesn't already exist
 -- username: admin  |  password: Admin@1234  (change after first login!)
 INSERT IGNORE INTO admin_users (username, password, email, full_name) VALUES 
-('admin', '$2y$10$YIjlrWyV7w3k5/K2w5K5w.e9rXK5/K2w5K5w.e9rXK5/K2w5K5w.', 'admin@bank.com', 'Administrator');
+('admin', '$2y$10$Q5p6IB2r8AXxaFQK8nRGtOpIhlxdyfqTmYfNrTyX2npEjYX8QAtH6', 'admin@bank.com', 'Administrator');
 
 -- Create indexes for better performance (IF NOT EXISTS = safe to re-run)
 CREATE INDEX IF NOT EXISTS idx_notices_status ON notices(status);

@@ -31,7 +31,7 @@ include __DIR__ . '/layout.php';
 ?>
 <div class="adm-page-header">
   <div>
-    <h1><i class="fas fa-gauge-high me-2" style="color:var(--b-copper);font-size:1.1rem;"></i>Dashboard</h1>
+    <h1><i class="fas fa-gauge-high me-2" style="color:var(--b-gold);font-size:1.1rem;"></i>Dashboard</h1>
     <p>Welcome back, <strong><?= htmlspecialchars($_SESSION['admin_name'] ?? 'Admin') ?></strong> &mdash; <?= date('l, d M Y') ?></p>
   </div>
   <a href="notices.php?action=add" class="btn-adm-copper"><i class="fas fa-plus"></i>Add Notice</a>
@@ -42,20 +42,20 @@ include __DIR__ . '/layout.php';
 </div>
 <?php unset($_SESSION['login_success']); endif; ?>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;">
-  <div class="adm-stat" style="--accent-color:#0D3D2E;--accent-bg:#EBF2ED;">
+  <div class="adm-stat" style="--accent-color:#0A1628;--accent-bg:#EEF3FB;">
     <div class="stat-icon"><i class="fas fa-bullhorn"></i></div>
     <div class="stat-value"><?= $totalNotices ?></div>
     <div class="stat-label">Notices</div>
     <div class="stat-sub"><span class="badge-green"><?= $activeNotices ?> active</span></div>
   </div>
-  <div class="adm-stat" style="--accent-color:#B87333;--accent-bg:#FEF3E2;">
-    <div class="stat-icon" style="background:#FEF3E2;color:#B87333;"><i class="fas fa-file-arrow-down"></i></div>
+  <div class="adm-stat" style="--accent-color:#D4A017;--accent-bg:#FFF8E1;">
+    <div class="stat-icon" style="background:#FFF8E1;color:#D4A017;"><i class="fas fa-file-arrow-down"></i></div>
     <div class="stat-value"><?= $totalDownloads ?></div>
     <div class="stat-label">Downloads</div>
     <div class="stat-sub">File Management</div>
   </div>
-  <div class="adm-stat" style="--accent-color:#2E8B63;--accent-bg:#DCF0E7;">
-    <div class="stat-icon" style="background:#DCF0E7;color:#2E8B63;"><i class="fas fa-images"></i></div>
+  <div class="adm-stat" style="--accent-color:#1E3A6E;--accent-bg:#EEF3FB;">
+    <div class="stat-icon" style="background:#EEF3FB;color:#1E3A6E;"><i class="fas fa-images"></i></div>
     <div class="stat-value"><?= $totalGallery ?></div>
     <div class="stat-label">Gallery</div>
     <div class="stat-sub">Photo Library</div>
@@ -71,7 +71,7 @@ include __DIR__ . '/layout.php';
   <div class="adm-card">
     <div class="adm-card-header">
       <i class="fas fa-clock-rotate-left"></i>Recent Contact Submissions
-      <a href="contacts.php" style="margin-left:auto;font-size:0.75rem;color:var(--s-accentH);text-decoration:none;font-weight:500;">View all &rsaquo;</a>
+      <a href="contacts.php" style="margin-left:auto;font-size:0.75rem;color:var(--s-accent);text-decoration:none;font-weight:500;">View all &rsaquo;</a>
     </div>
     <?php if (empty($recentContacts)): ?>
     <div style="padding:2.5rem;text-align:center;color:var(--b-muted);">
@@ -119,7 +119,7 @@ include __DIR__ . '/layout.php';
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--b-muted);">Server Time</span><span style="font-weight:600;"><?= date('H:i:s') ?></span></div>
         <div style="display:flex;justify-content:space-between;"><span style="color:var(--b-muted);">Server Date</span><span style="font-weight:600;"><?= date('d M Y') ?></span></div>
         <hr style="border-color:var(--b-border);margin:.25rem 0;">
-        <a href="<?= SITE_URL ?>" target="_blank" style="color:var(--b-green);font-size:.8rem;font-weight:600;text-decoration:none;"><i class="fas fa-arrow-up-right-from-square me-1"></i>View Live Website</a>
+        <a href="<?= SITE_URL ?>" target="_blank" style="color:var(--b-navy);font-size:.8rem;font-weight:600;text-decoration:none;"><i class="fas fa-arrow-up-right-from-square me-1"></i>View Live Website</a>
       </div>
     </div>
   </div>

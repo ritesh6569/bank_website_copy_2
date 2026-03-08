@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -110,7 +110,7 @@ include __DIR__ . '/layout.php';
     $statusLabel = $current_contact['status'] === 'replied' ? 'Replied'
         : ($current_contact['status'] === 'archived' ? 'Archived' : 'New');
     $statusColor = $current_contact['status'] === 'replied' ? '#059669'
-        : ($current_contact['status'] === 'archived' ? '#6B7280' : 'var(--b-copper)');
+        : ($current_contact['status'] === 'archived' ? '#6B7280' : 'var(--b-gold)');
 ?>
 <!-- ===== DETAIL VIEW ===== -->
 <div class="adm-page-header">
@@ -144,9 +144,9 @@ include __DIR__ . '/layout.php';
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.2rem;">Full Name</div>
           <div style="font-weight:600;"><?= htmlspecialchars($current_contact['name']) ?></div></div>
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.2rem;">Email</div>
-          <div><a href="mailto:<?= htmlspecialchars($current_contact['email']) ?>" style="color:var(--b-green);"><?= htmlspecialchars($current_contact['email']) ?></a></div></div>
+          <div><a href="mailto:<?= htmlspecialchars($current_contact['email']) ?>" style="color:var(--b-navy);"><?= htmlspecialchars($current_contact['email']) ?></a></div></div>
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.2rem;">Phone</div>
-          <div><?= !empty($current_contact['phone']) ? '<a href="tel:' . htmlspecialchars($current_contact['phone']) . '" style="color:var(--b-green);">' . htmlspecialchars($current_contact['phone']) . '</a>' : '<span style="color:var(--b-muted);font-size:.85rem;">Not provided</span>' ?></div></div>
+          <div><?= !empty($current_contact['phone']) ? '<a href="tel:' . htmlspecialchars($current_contact['phone']) . '" style="color:var(--b-navy);">' . htmlspecialchars($current_contact['phone']) . '</a>' : '<span style="color:var(--b-muted);font-size:.85rem;">Not provided</span>' ?></div></div>
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.2rem;">Submitted</div>
           <div style="font-size:.88rem;"><?= formatDate($current_contact['created_at']) ?></div></div>
       </div>
@@ -156,7 +156,7 @@ include __DIR__ . '/layout.php';
     <div class="adm-card" style="margin-bottom:1rem;">
       <div class="adm-card-header"><i class="fas fa-<?= $isComplaint ? 'triangle-exclamation' : 'message' ?>"></i><?= $isComplaint ? 'Complaint Message' : 'Message' ?></div>
       <div class="adm-card-body">
-        <div style="background:<?= $isComplaint ? '#fdfaf2' : 'var(--b-tint)' ?>;border-left:4px solid <?= $isComplaint ? '#B8860B' : 'var(--b-green)' ?>;padding:1rem 1.2rem;border-radius:6px;white-space:pre-wrap;font-size:.93rem;line-height:1.75;color:#1e293b;">
+        <div style="background:<?= $isComplaint ? '#fdfaf2' : 'var(--b-tint)' ?>;border-left:4px solid <?= $isComplaint ? '#B8860B' : 'var(--b-navy)' ?>;padding:1rem 1.2rem;border-radius:6px;white-space:pre-wrap;font-size:.93rem;line-height:1.75;color:#1e293b;">
           <?= nl2br(htmlspecialchars($current_contact['message'])) ?>
         </div>
       </div>
@@ -232,7 +232,7 @@ include __DIR__ . '/layout.php';
       <div class="adm-card-header"><i class="fas fa-tag"></i>Details</div>
       <div class="adm-card-body" style="display:grid;gap:.8rem;">
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.15rem;">Type</div>
-          <?= $isComplaint ? '<span style="background:#92400e;color:#fff;font-size:.67rem;padding:.2rem .6rem;border-radius:4px;font-weight:700;">Complaint</span>' : '<span style="color:var(--b-green);font-weight:600;">Contact Query</span>' ?></div>
+          <?= $isComplaint ? '<span style="background:#92400e;color:#fff;font-size:.67rem;padding:.2rem .6rem;border-radius:4px;font-weight:700;">Complaint</span>' : '<span style="color:var(--b-navy);font-weight:600;">Contact Query</span>' ?></div>
         <div><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--b-muted);margin-bottom:.15rem;">Submission ID</div>
           <div style="font-weight:600;">#<?= $current_contact['id'] ?></div></div>
         <?php if (!empty($current_contact['admin_reply_at'])): ?>
@@ -248,7 +248,7 @@ include __DIR__ . '/layout.php';
 <!-- ===== LIST VIEW ===== -->
 <div class="adm-page-header">
   <div>
-    <h1><i class="fas fa-envelope me-2" style="color:var(--b-copper);font-size:1.1rem;"></i>Contact Submissions</h1>
+    <h1><i class="fas fa-envelope me-2" style="color:var(--b-gold);font-size:1.1rem;"></i>Contact Submissions</h1>
     <p>Manage customer inquiries and send replies</p>
   </div>
 </div>
@@ -264,7 +264,7 @@ include __DIR__ . '/layout.php';
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;">
   <?php
   $statDefs = [
-    ['label'=>'Total','icon'=>'inbox','val'=>$stats['total'],'color'=>'var(--b-green)'],
+    ['label'=>'Total','icon'=>'inbox','val'=>$stats['total'],'color'=>'var(--b-navy)'],
     ['label'=>'New','icon'=>'bell','val'=>$stats['new'],'color'=>'#2563EB'],
     ['label'=>'Replied','icon'=>'circle-check','val'=>$stats['replied'],'color'=>'#059669'],
     ['label'=>'Archived','icon'=>'box-archive','val'=>$stats['archived'],'color'=>'#6B7280'],
@@ -324,7 +324,7 @@ include __DIR__ . '/layout.php';
       </thead>
       <tbody>
       <?php
-      $avatarColors = ['#1A5C42','#0369A1','#0F766E','#7C3AED','#B45309','#0D3D2E','#065F46'];
+      $avatarColors = ['#1E3A6E','#0369A1','#0F766E','#7C3AED','#B45309','#0A1628','#065F46'];
       foreach ($contacts as $i => $c):
           $isCom   = str_starts_with($c['subject'], '[Complaint]');
           $isNew   = $c['status'] === 'new';

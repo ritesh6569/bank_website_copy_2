@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -104,7 +104,7 @@ include __DIR__ . '/layout.php';
 
 <div class="adm-page-header">
   <div>
-    <h1><i class="fas fa-images me-2" style="color:var(--b-copper);font-size:1.1rem;"></i>
+    <h1><i class="fas fa-images me-2" style="color:var(--b-gold);font-size:1.1rem;"></i>
       <?= $action==='add' ? 'Add Gallery Item' : ($action==='edit' ? 'Edit Gallery Item' : 'Manage Gallery') ?>
     </h1>
     <p><?= $action==='list' ? count($gallery_items).' item(s) total' : 'Fill in the details below' ?></p>
@@ -128,7 +128,7 @@ include __DIR__ . '/layout.php';
 <div class="adm-card">
   <div style="padding:3.5rem;text-align:center;color:var(--b-muted);">
     <i class="fas fa-images fa-2x" style="display:block;color:var(--b-border);margin-bottom:.8rem;"></i>
-    No gallery items yet. <a href="gallery.php?action=add" style="color:var(--b-green);font-weight:600;">Add the first image.</a>
+    No gallery items yet. <a href="gallery.php?action=add" style="color:var(--b-navy);font-weight:600;">Add the first image.</a>
   </div>
 </div>
 <?php else: ?>

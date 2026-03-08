@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -88,7 +88,7 @@ include __DIR__ . '/layout.php';
 
 <div class="adm-page-header">
   <div>
-    <h1><i class="fas fa-percent me-2" style="color:var(--b-copper);font-size:1.1rem;"></i>Interest Rates</h1>
+    <h1><i class="fas fa-percent me-2" style="color:var(--b-gold);font-size:1.1rem;"></i>Interest Rates</h1>
     <p>Manage loan and deposit interest rates displayed on the website</p>
   </div>
 </div>
@@ -102,12 +102,12 @@ include __DIR__ . '/layout.php';
 <!-- Tab nav -->
 <div style="display:flex;gap:0;border-bottom:2px solid var(--b-border);margin-bottom:1.5rem;">
   <a href="rates.php?tab=loan"
-     style="padding:.65rem 1.4rem;font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:3px solid <?= $active_tab==='loan'?'var(--b-copper)':'transparent' ?>;margin-bottom:-2px;color:<?= $active_tab==='loan'?'var(--b-copper)':'var(--b-muted)' ?>;">
+     style="padding:.65rem 1.4rem;font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:3px solid <?= $active_tab==='loan'?'var(--b-gold)':'transparent' ?>;margin-bottom:-2px;color:<?= $active_tab==='loan'?'var(--b-gold)':'var(--b-muted)' ?>;">
     <i class="fas fa-hand-holding-dollar me-1"></i>Loan Rates
     <span class="adm-badge adm-badge-<?= $active_tab==='loan'?'amber':'muted' ?>" style="margin-left:.4rem;"><?= count($loan_rates) ?></span>
   </a>
   <a href="rates.php?tab=deposit"
-     style="padding:.65rem 1.4rem;font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:3px solid <?= $active_tab==='deposit'?'var(--b-copper)':'transparent' ?>;margin-bottom:-2px;color:<?= $active_tab==='deposit'?'var(--b-copper)':'var(--b-muted)' ?>;">
+     style="padding:.65rem 1.4rem;font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:3px solid <?= $active_tab==='deposit'?'var(--b-gold)':'transparent' ?>;margin-bottom:-2px;color:<?= $active_tab==='deposit'?'var(--b-gold)':'var(--b-muted)' ?>;">
     <i class="fas fa-piggy-bank me-1"></i>Deposit Rates
     <span class="adm-badge adm-badge-<?= $active_tab==='deposit'?'amber':'muted' ?>" style="margin-left:.4rem;"><?= count($deposit_rates) ?></span>
   </a>
@@ -174,7 +174,7 @@ include __DIR__ . '/layout.php';
 <!-- Loan rates table -->
 <div class="adm-card">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--b-border);">
-    <div style="font-weight:700;color:var(--b-dark);font-size:.9rem;"><i class="fas fa-table me-2" style="color:var(--b-copper);"></i>Loan Interest Rates</div>
+    <div style="font-weight:700;color:var(--b-dark);font-size:.9rem;"><i class="fas fa-table me-2" style="color:var(--b-gold);"></i>Loan Interest Rates</div>
     <a href="rates.php?action=add&tab=loan" class="btn-adm-copper btn-adm-sm"><i class="fas fa-plus"></i>Add Rate</a>
   </div>
   <div style="overflow-x:auto;">
@@ -190,7 +190,7 @@ include __DIR__ . '/layout.php';
         <td style="color:var(--b-muted);font-size:.78rem;"><?= $i++ ?></td>
         <td><span class="adm-badge adm-badge-muted"><?= htmlspecialchars($r['category']) ?></span></td>
         <td style="font-weight:500;"><?= htmlspecialchars($r['loan_type']) ?></td>
-        <td style="text-align:center;"><strong style="color:var(--b-green);"><?= htmlspecialchars($r['interest_rate']) ?></strong></td>
+        <td style="text-align:center;"><strong style="color:var(--b-navy);"><?= htmlspecialchars($r['interest_rate']) ?></strong></td>
         <td style="text-align:center;color:var(--b-muted);font-size:.82rem;"><?= $r['display_order'] ?></td>
         <td style="text-align:center;">
           <?= $r['status']==='active' ? '<span class="adm-badge adm-badge-green">Active</span>' : '<span class="adm-badge adm-badge-muted">Inactive</span>' ?>
@@ -268,7 +268,7 @@ include __DIR__ . '/layout.php';
 <!-- Deposit rates table -->
 <div class="adm-card">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--b-border);">
-    <div style="font-weight:700;color:var(--b-dark);font-size:.9rem;"><i class="fas fa-table me-2" style="color:var(--b-copper);"></i>Deposit Interest Rates</div>
+    <div style="font-weight:700;color:var(--b-dark);font-size:.9rem;"><i class="fas fa-table me-2" style="color:var(--b-gold);"></i>Deposit Interest Rates</div>
     <a href="rates.php?action=add&tab=deposit" class="btn-adm-copper btn-adm-sm"><i class="fas fa-plus"></i>Add Rate</a>
   </div>
   <div style="overflow-x:auto;">
@@ -284,8 +284,8 @@ include __DIR__ . '/layout.php';
         <td style="color:var(--b-muted);font-size:.78rem;"><?= $i++ ?></td>
         <td style="font-weight:500;"><?= htmlspecialchars($r['deposit_type']) ?></td>
         <td style="color:var(--b-muted);font-size:.85rem;"><?= htmlspecialchars($r['period']) ?></td>
-        <td style="text-align:center;"><strong style="color:var(--b-green);"><?= htmlspecialchars($r['general_rate']) ?></strong></td>
-        <td style="text-align:center;"><strong style="color:var(--b-copper);"><?= htmlspecialchars($r['senior_rate'] ?: '—') ?></strong></td>
+        <td style="text-align:center;"><strong style="color:var(--b-navy);"><?= htmlspecialchars($r['general_rate']) ?></strong></td>
+        <td style="text-align:center;"><strong style="color:var(--b-gold);"><?= htmlspecialchars($r['senior_rate'] ?: '—') ?></strong></td>
         <td style="text-align:center;color:var(--b-muted);font-size:.82rem;"><?= $r['display_order'] ?></td>
         <td style="text-align:center;">
           <?= $r['status']==='active' ? '<span class="adm-badge adm-badge-green">Active</span>' : '<span class="adm-badge adm-badge-muted">Inactive</span>' ?>

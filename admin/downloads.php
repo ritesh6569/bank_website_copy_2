@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -95,7 +95,7 @@ include __DIR__ . '/layout.php';
 
 <div class="adm-page-header">
   <div>
-    <h1><i class="fas fa-download me-2" style="color:var(--b-copper);font-size:1.1rem;"></i>
+    <h1><i class="fas fa-download me-2" style="color:var(--b-gold);font-size:1.1rem;"></i>
       <?= $action==='add' ? 'Add Download' : ($action==='edit' ? 'Edit Download' : 'Manage Downloads') ?>
     </h1>
     <p><?= $action==='list' ? count($downloads).' file(s) total' : 'Fill in the details below' ?></p>
@@ -158,7 +158,7 @@ include __DIR__ . '/layout.php';
     <?php else: ?>
     <div style="padding:3rem;text-align:center;color:var(--b-muted);">
       <i class="fas fa-folder-open fa-2x" style="display:block;color:var(--b-border);margin-bottom:.8rem;"></i>
-      No downloads yet. <a href="downloads.php?action=add" style="color:var(--b-green);font-weight:600;">Add the first one.</a>
+      No downloads yet. <a href="downloads.php?action=add" style="color:var(--b-navy);font-weight:600;">Add the first one.</a>
     </div>
     <?php endif; ?>
   </div>

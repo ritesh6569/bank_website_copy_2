@@ -1,528 +1,376 @@
-﻿<?php
+<?php
 /**
  * Home Page - Shri Shantappanna Miraji Urban Co-op. Bank Ltd.
  */
-
-$page_title = 'Home - Miraji Bank';
+$page_title = 'Home | Miraji Bank – Trusted Since 1961';
 $current_page = 'home';
 
-require_once __DIR__ . '/config.php';
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/data-fetcher.php';
 include __DIR__ . '/includes/notices-fetcher.php';
 
-$offers   = $data_fetcher->getOffers();
-$notices  = getActiveNotices();
-$downloads = $data_fetcher->getDownloads(4);
-$gallery   = $data_fetcher->getGallery(6);
+$notices   = getActiveNotices();
+$offers    = $data_fetcher->getOffers();
+$downloads = $data_fetcher->getDownloads();
+$gallery   = $data_fetcher->getGallery();
 ?>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     1. HERO â€” Split layout with trust stats ribbon
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<section style="background: linear-gradient(150deg, #0D3D2E 0%, #1A5C42 55%, #2E8B63 100%); min-height: 88vh; display:flex; align-items:center; position:relative; overflow:hidden; padding: 5rem 0 4rem;">
-
-    <!-- Background decorative circles -->
-    <div style="position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:-120px;left:-60px;width:380px;height:380px;border-radius:50%;background:rgba(184,115,51,0.06);pointer-events:none;"></div>
-    <div style="position:absolute;top:30%;right:10%;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);pointer-events:none;"></div>
-
-    <div class="container-lg" style="position:relative;z-index:1;">
-        <div class="row align-items-center g-5">
-
-            <!-- Left: Text -->
-            <div class="col-lg-6 text-center text-lg-start">
-                <span style="display:inline-block;background:rgba(184,115,51,0.18);border:1px solid rgba(184,115,51,0.4);color:#B87333;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:30px;margin-bottom:1.5rem;">
-                    Serving Since 1961 Â· 65+ Years
-                </span>
-                <h1 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-0.02em;margin-bottom:1.25rem;">
-                    Your Trusted<br>
-                    <span style="color:#B87333;">Co-operative Bank</span><br>
-                    in Chikodi
+<!-- ══════════════════════════════════════════════════════
+     HERO – Full-width Navy gradient, left-aligned
+     ══════════════════════════════════════════════════════ -->
+<section style="background:linear-gradient(160deg,#0A1628 0%,#1E3A6E 65%,#0A1628 100%);min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:6rem 0 4rem;">
+    <div style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;">
+        <div style="position:absolute;top:-120px;right:-120px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(212,160,23,0.08);"></div>
+        <div style="position:absolute;top:-60px;right:-60px;width:350px;height:350px;border-radius:50%;border:1px solid rgba(212,160,23,0.06);"></div>
+        <div style="position:absolute;bottom:-80px;left:5%;width:280px;height:280px;border-radius:50%;background:rgba(212,160,23,0.04);"></div>
+        <div style="position:absolute;top:0;right:28%;width:2px;height:100%;background:linear-gradient(to bottom,transparent,rgba(212,160,23,0.12),transparent);"></div>
+    </div>
+    <div class="container-lg" style="position:relative;z-index:2;">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.3);padding:0.35rem 1rem;border-radius:30px;margin-bottom:1.5rem;">
+                    <span style="width:6px;height:6px;border-radius:50%;background:#D4A017;display:inline-block;"></span>
+                    <span style="color:#D4A017;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">Trusted Since 1961 · Chikodi, Belagavi</span>
+                </div>
+                <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:1.25rem;">
+                    Banking Built on<br><span style="color:#D4A017;">Honesty &amp; Faith</span>
                 </h1>
-                <p style="font-size:1.05rem;color:rgba(255,255,255,0.72);line-height:1.8;max-width:480px;margin:0 auto 2rem;">
-                    Shri Shantappanna Miraji Urban Co-op. Bank Ltd. â€” built on honest effort and abounding faith, serving the Belagavi community for over six decades.
+                <p style="color:rgba(255,255,255,0.68);font-size:1.05rem;line-height:1.8;max-width:500px;margin-bottom:2rem;">
+                    Shri Shantappanna Miraji Urban Co-op. Bank — 65+ years of serving the community with competitive rates, DICGC-insured deposits, and member-first banking.
                 </p>
-                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                    <a href="<?php echo SITE_URL; ?>pages/deposits.php" style="background:#B87333;color:#fff;padding:0.75rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:background 0.2s;" onmouseover="this.style.background='#CC8A4A'" onmouseout="this.style.background='#B87333'">
-                        <i class="fas fa-piggy-bank"></i> Open Deposit
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="<?php echo SITE_URL; ?>pages/deposits.php" style="display:inline-flex;align-items:center;gap:0.5rem;background:#D4A017;color:#0A1628;padding:0.85rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;" onmouseover="this.style.background='#E6B220'" onmouseout="this.style.background='#D4A017'">
+                        <i class="fas fa-piggy-bank"></i> Open an Account
                     </a>
-                    <a href="<?php echo SITE_URL; ?>pages/loans.php" style="background:transparent;color:#fff;padding:0.75rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;border:1.5px solid rgba(255,255,255,0.45);display:inline-flex;align-items:center;gap:0.5rem;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.background='transparent'">
-                        <i class="fas fa-handshake"></i> Apply for Loan
-                    </a>
-                    <a href="<?php echo SITE_URL; ?>pages/about.php" style="background:transparent;color:rgba(255,255,255,0.7);padding:0.75rem 1.25rem;border-radius:8px;font-weight:600;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
-                        About Us <i class="fas fa-arrow-right"></i>
+                    <a href="<?php echo SITE_URL; ?>pages/loans.php" style="display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:#fff;padding:0.85rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;border:2px solid rgba(255,255,255,0.3);" onmouseover="this.style.borderColor='#D4A017';this.style.color='#D4A017'" onmouseout="this.style.borderColor='rgba(255,255,255,0.3)';this.style.color='#fff'">
+                        <i class="fas fa-hand-holding-usd"></i> Apply for Loan
                     </a>
                 </div>
-            </div>
-
-            <!-- Right: Info cards stack -->
-            <div class="col-lg-6 d-none d-lg-flex flex-column gap-3">
-                <!-- Card 1 -->
-                <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.5rem 2rem;display:flex;align-items:center;gap:1.25rem;backdrop-filter:blur(6px);">
-                    <div style="width:52px;height:52px;background:#B87333;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="fas fa-shield-alt" style="color:#fff;font-size:1.25rem;"></i>
-                    </div>
+                <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);">
+                    <?php foreach([['65+','Years of Service'],['Rs.5L','DICGC Cover'],['8.50%','Best FD Rate'],['1961','Est. Year']] as $s): ?>
                     <div>
-                        <div style="color:#fff;font-weight:700;font-size:1rem;">Insured &amp; Regulated</div>
-                        <div style="color:rgba(255,255,255,0.6);font-size:0.83rem;margin-top:2px;">Deposits insured under DICGC up to â‚¹5 Lakh</div>
+                        <div style="font-size:1.4rem;font-weight:800;color:#D4A017;"><?php echo $s[0]; ?></div>
+                        <div style="font-size:0.72rem;color:rgba(255,255,255,0.5);font-weight:500;margin-top:1px;"><?php echo $s[1]; ?></div>
                     </div>
-                </div>
-                <!-- Card 2 -->
-                <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.5rem 2rem;display:flex;align-items:center;gap:1.25rem;backdrop-filter:blur(6px);">
-                    <div style="width:52px;height:52px;background:rgba(184,115,51,0.25);border:1px solid rgba(184,115,51,0.4);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="fas fa-percent" style="color:#B87333;font-size:1.25rem;"></i>
-                    </div>
-                    <div>
-                        <div style="color:#fff;font-weight:700;font-size:1rem;">Up to 8.50% p.a. on FD</div>
-                        <div style="color:rgba(255,255,255,0.6);font-size:0.83rem;margin-top:2px;">Higher rates for senior citizens on Fixed Deposits</div>
-                    </div>
-                </div>
-                <!-- Card 3 -->
-                <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.5rem 2rem;display:flex;align-items:center;gap:1.25rem;backdrop-filter:blur(6px);">
-                    <div style="width:52px;height:52px;background:rgba(184,115,51,0.25);border:1px solid rgba(184,115,51,0.4);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="fas fa-users" style="color:#B87333;font-size:1.25rem;"></i>
-                    </div>
-                    <div>
-                        <div style="color:#fff;font-weight:700;font-size:1rem;">Community-First Banking</div>
-                        <div style="color:rgba(255,255,255,0.6);font-size:0.83rem;margin-top:2px;">Owned &amp; governed by members, for members</div>
-                    </div>
+                    <?php endforeach; ?>
                 </div>
             </div>
-
-        </div>
-
-        <!-- Trust stats ribbon -->
-        <div style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.1);">
-            <div class="row g-3 text-center text-lg-start">
-                <div class="col-6 col-lg-3">
-                    <div style="color:#B87333;font-size:2rem;font-weight:800;line-height:1;">65+</div>
-                    <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Years of Service</div>
-                </div>
-                <div class="col-6 col-lg-3">
-                    <div style="color:#B87333;font-size:2rem;font-weight:800;line-height:1;">â‚¹5L</div>
-                    <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Deposit Insurance</div>
-                </div>
-                <div class="col-6 col-lg-3">
-                    <div style="color:#B87333;font-size:2rem;font-weight:800;line-height:1;">8.50%</div>
-                    <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Best FD Rate p.a.</div>
-                </div>
-                <div class="col-6 col-lg-3">
-                    <div style="color:#B87333;font-size:2rem;font-weight:800;line-height:1;">1961</div>
-                    <div style="color:rgba(255,255,255,0.55);font-size:0.75rem;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Founded</div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     2. QUICK SERVICE TILES â€” Icon grid
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<section style="background:#F5F8F5;padding:3.5rem 0;">
-    <div class="container-lg">
-        <div class="row g-3">
-            <?php
-            $tiles = [
-                ['icon'=>'fa-piggy-bank',    'label'=>'Savings Account',  'sub'=>'Open a savings account',    'href'=>'pages/deposits.php',         'color'=>'#0D3D2E'],
-                ['icon'=>'fa-file-invoice',  'label'=>'Fixed Deposit',    'sub'=>'Earn up to 8.50% p.a.',     'href'=>'pages/deposits.php#fixed',   'color'=>'#1A5C42'],
-                ['icon'=>'fa-coins',         'label'=>'Recurring Deposit','sub'=>'Kalyan Nidhi monthly scheme','href'=>'pages/deposits.php#cumulative','color'=>'#2E8B63'],
-                ['icon'=>'fa-hand-holding-usd','label'=>'Gold Loan',      'sub'=>'Quick disbursal, low rate', 'href'=>'pages/loans.php',            'color'=>'#B87333'],
-                ['icon'=>'fa-home',          'label'=>'Housing Loan',     'sub'=>'Build your dream home',     'href'=>'pages/loans.php',            'color'=>'#8B5520'],
-                ['icon'=>'fa-exchange-alt',  'label'=>'RTGS / NEFT',      'sub'=>'Fast fund transfers',       'href'=>'pages/services.php',         'color'=>'#0D3D2E'],
-                ['icon'=>'fa-file-alt',      'label'=>'Downloads',        'sub'=>'Forms & documents',         'href'=>'pages/media.php',            'color'=>'#1A5C42'],
-                ['icon'=>'fa-headset',       'label'=>'Contact Support',  'sub'=>'We are here to help',       'href'=>'pages/contact.php',          'color'=>'#B87333'],
-            ];
-            foreach($tiles as $tile):
-            ?>
-            <div class="col-6 col-md-3">
-                <a href="<?php echo SITE_URL . $tile['href']; ?>" class="text-decoration-none d-block h-100" style="background:#fff;border:1px solid #D6E4DA;border-radius:14px;padding:1.4rem 1.25rem;transition:box-shadow 0.2s,transform 0.2s;text-align:center;" onmouseover="this.style.boxShadow='0 8px 28px rgba(13,61,46,0.12)';this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
-                    <div style="width:48px;height:48px;border-radius:12px;background:<?php echo $tile['color']; ?>18;display:flex;align-items:center;justify-content:center;margin:0 auto 0.85rem;">
-                        <i class="fas <?php echo $tile['icon']; ?>" style="color:<?php echo $tile['color']; ?>;font-size:1.2rem;"></i>
-                    </div>
-                    <div style="font-weight:700;color:#1C2B22;font-size:0.88rem;margin-bottom:0.25rem;"><?php echo $tile['label']; ?></div>
-                    <div style="color:#7A9485;font-size:0.76rem;line-height:1.4;"><?php echo $tile['sub']; ?></div>
-                </a>
-            </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     3. ABOUT STRIP â€” Horizontal with image-side accent
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<section style="background:#fff;padding:5rem 0;">
-    <div class="container-lg">
-        <div class="row align-items-center g-5">
-            <!-- Left accent panel -->
-            <div class="col-lg-5">
-                <div style="background:linear-gradient(145deg,#0D3D2E,#1A5C42);border-radius:20px;padding:3rem 2.5rem;position:relative;overflow:hidden;">
-                    <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
-                    <div style="position:absolute;bottom:-30px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(184,115,51,0.08);"></div>
-                    <i class="fas fa-university" style="font-size:3rem;color:#B87333;margin-bottom:1.5rem;display:block;"></i>
-                    <h3 style="color:#fff;font-weight:800;font-size:1.6rem;margin-bottom:1rem;">A Bank Born from the Community</h3>
-                    <p style="color:rgba(255,255,255,0.7);line-height:1.8;font-size:0.9rem;margin-bottom:0;">
-                        Established in 1961, Shri Shantappanna Miraji Urban Co-operative Bank has grown into a pillar of financial strength for families and businesses in Chikodi, Belagavi.
-                    </p>
-                    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.12);display:flex;gap:2rem;">
-                        <div>
-                            <div style="color:#B87333;font-size:1.5rem;font-weight:800;">1961</div>
-                            <div style="color:rgba(255,255,255,0.5);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;">Est.</div>
-                        </div>
-                        <div>
-                            <div style="color:#B87333;font-size:1.5rem;font-weight:800;">RBI</div>
-                            <div style="color:rgba(255,255,255,0.5);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;">Regulated</div>
-                        </div>
-                        <div>
-                            <div style="color:#B87333;font-size:1.5rem;font-weight:800;">DICGC</div>
-                            <div style="color:rgba(255,255,255,0.5);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;">Insured</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right: feature list -->
-            <div class="col-lg-7">
-                <span style="display:inline-block;background:#EBF2ED;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:1rem;">Who We Are</span>
-                <h2 style="font-size:2rem;font-weight:800;color:#1C2B22;margin-bottom:1rem;line-height:1.25;">Banking on Trust,<br>Built on Community Values</h2>
-                <p style="color:#3D5A47;line-height:1.8;margin-bottom:2rem;font-size:0.95rem;">
-                    For over six decades, we have provided reliable, transparent, and member-driven banking services. As a co-operative bank, every decision we make is in the best interest of our members and the community we serve.
-                </p>
-                <div class="row g-3">
+            <div class="col-lg-6 d-none d-lg-block">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
                     <?php
-                    $feats = [
-                        ['icon'=>'fa-balance-scale','title'=>'Transparent Governance','desc'=>'Member-elected board. Every rupee accounted for.'],
-                        ['icon'=>'fa-lock',         'title'=>'Secure Deposits',       'desc'=>'DICGC insured. Your money is always safe.'],
-                        ['icon'=>'fa-chart-line',   'title'=>'Competitive Returns',   'desc'=>'Best rates on FD, RD & savings accounts.'],
-                        ['icon'=>'fa-hands-helping','title'=>'Community Support',      'desc'=>'Loans tailored for farmers, SMEs & families.'],
+                    $heroCards = [
+                        ['fa-shield-alt','DICGC Insured','Deposits insured up to Rs.5 lakh per depositor'],
+                        ['fa-percentage','Up to 8.50% p.a.','Highest returns on Fixed Deposits'],
+                        ['fa-bolt','Quick Disbursal','Same-day gold loan processing'],
+                        ['fa-award','"A" Grade Audit','Rated A in RBI audit 2024-25'],
+                        ['fa-map-marker-alt','14 Branches','Across Belagavi district'],
+                        ['fa-mobile-alt','RTGS / NEFT','Free electronic fund transfers'],
                     ];
-                    foreach($feats as $f):
+                    foreach($heroCards as $i => $hc):
                     ?>
-                    <div class="col-sm-6">
-                        <div style="display:flex;gap:1rem;align-items:flex-start;">
-                            <div style="width:42px;height:42px;border-radius:10px;background:#EBF2ED;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
-                                <i class="fas <?php echo $f['icon']; ?>" style="color:#0D3D2E;font-size:1rem;"></i>
-                            </div>
-                            <div>
-                                <div style="font-weight:700;color:#1C2B22;font-size:0.9rem;margin-bottom:0.2rem;"><?php echo $f['title']; ?></div>
-                                <div style="color:#7A9485;font-size:0.82rem;line-height:1.5;"><?php echo $f['desc']; ?></div>
-                            </div>
+                    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:1.25rem;<?php echo $i===0?'grid-column:span 2;display:flex;gap:1rem;align-items:center;':''; ?>">
+                        <div style="width:44px;height:44px;min-width:44px;border-radius:10px;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.25);display:flex;align-items:center;justify-content:center;">
+                            <i class="fas <?php echo $hc[0]; ?>" style="color:#D4A017;font-size:1rem;"></i>
+                        </div>
+                        <div style="<?php echo $i===0?'':'margin-top:0.75rem;'; ?>">
+                            <div style="color:#fff;font-weight:700;font-size:0.88rem;"><?php echo $hc[1]; ?></div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:2px;line-height:1.4;"><?php echo $hc[2]; ?></div>
                         </div>
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <a href="<?php echo SITE_URL; ?>pages/about.php" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:2rem;background:#0D3D2E;color:#fff;padding:0.75rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;" onmouseover="this.style.background='#1A5C42'" onmouseout="this.style.background='#0D3D2E'">
-                    Read Our Story <i class="fas fa-arrow-right"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══ QUICK SERVICES ══ -->
+<section style="background:#F4F6FA;padding:4rem 0;">
+    <div class="container-lg">
+        <div class="text-center mb-4">
+            <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.75rem;">What We Offer</span>
+            <h2 style="font-size:1.75rem;font-weight:800;color:#0A1628;margin:0;">Banking at Your Fingertips</h2>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-sm-4 row-cols-lg-8 justify-content-center">
+            <?php
+            $qsItems = [
+                ['fa-piggy-bank',   'Savings',      'pages/deposits.php#savings'],
+                ['fa-lock',         'Fixed Deposit','pages/deposits.php#fixed'],
+                ['fa-calendar-alt', 'RD',           'pages/deposits.php#recurring'],
+                ['fa-home',         'Home Loan',    'pages/loans.php#housing'],
+                ['fa-coins',        'Gold Loan',    'pages/loans.php#gold'],
+                ['fa-car',          'Vehicle Loan', 'pages/loans.php#vehicle'],
+                ['fa-exchange-alt', 'RTGS / NEFT',  'pages/services.php#rtgs'],
+                ['fa-receipt',      'Pay Order',    'pages/services.php#payorder'],
+            ];
+            foreach($qsItems as $qi):
+            ?>
+            <div class="col">
+                <a href="<?php echo SITE_URL . $qi[2]; ?>" style="display:flex;flex-direction:column;align-items:center;gap:0.6rem;padding:1.25rem 0.5rem;background:#fff;border-radius:14px;text-decoration:none;border:1px solid #E8EDF6;transition:all 0.2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(10,22,40,0.1)';this.style.borderColor='#D4A017';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none';this.style.borderColor='#E8EDF6';this.style.transform='none'">
+                    <div style="width:46px;height:46px;border-radius:11px;background:#0A1628;display:flex;align-items:center;justify-content:center;">
+                        <i class="fas <?php echo $qi[0]; ?>" style="color:#D4A017;font-size:1rem;"></i>
+                    </div>
+                    <span style="color:#0A1628;font-size:0.78rem;font-weight:700;text-align:center;line-height:1.3;"><?php echo $qi[1]; ?></span>
+                </a>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══ ABOUT ══ -->
+<section style="padding:5rem 0;background:#fff;">
+    <div class="container-lg">
+        <div class="row g-0 align-items-stretch" style="border-radius:20px;overflow:hidden;box-shadow:0 4px 40px rgba(10,22,40,0.08);">
+            <div class="col-lg-4 d-none d-lg-flex flex-column justify-content-center align-items-center text-center p-5" style="background:linear-gradient(160deg,#0A1628,#1E3A6E);">
+                <div style="width:90px;height:90px;border-radius:50%;background:rgba(212,160,23,0.15);border:2px solid rgba(212,160,23,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <i class="fas fa-landmark" style="color:#D4A017;font-size:2rem;"></i>
+                </div>
+                <h3 style="color:#fff;font-weight:800;font-size:1.3rem;margin-bottom:0.5rem;">Est. 1961</h3>
+                <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.6;margin-bottom:2rem;">Shri Shantappanna Miraji Urban Co-op. Bank Ltd., Chikodi, Belagavi</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;">
+                    <?php foreach([['65+','Years'],['14','Branches'],['Rs.5L','Insured'],['A','Audit Grade']] as $as): ?>
+                    <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:0.85rem 0.5rem;text-align:center;">
+                        <div style="color:#D4A017;font-size:1.2rem;font-weight:800;"><?php echo $as[0]; ?></div>
+                        <div style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-top:2px;"><?php echo $as[1]; ?></div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <div class="col-lg-8 p-4 p-lg-5" style="background:#fff;">
+                <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:1rem;">About the Bank</span>
+                <h2 style="font-size:1.8rem;font-weight:800;color:#0A1628;margin-bottom:1rem;line-height:1.25;">Honesty &amp; Faith — Our Founding Principles</h2>
+                <p style="color:#4A5568;line-height:1.85;font-size:0.95rem;margin-bottom:1rem;">Founded in 1961 by visionary Shri Shantappanna Miraji, our bank is one of the most trusted Urban Co-operative Banks in Belagavi district, Karnataka — regulated by the Reserve Bank of India.</p>
+                <p style="color:#4A5568;line-height:1.85;font-size:0.95rem;margin-bottom:1.5rem;">Rated "A" grade in audit, we provide full banking services — deposits, loans, RTGS/NEFT, and more — to individuals, businesses, and institutions.</p>
+                <div style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem;">
+                    <?php foreach(['RBI Regulated &amp; DICGC Insured up to Rs.5 Lakh','Competitive interest rates on all deposit schemes','Quick loan processing — Gold loans disbursed same day','14 branch network across Belagavi district'] as $fi): ?>
+                    <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                        <div style="width:22px;height:22px;min-width:22px;border-radius:6px;background:#1E3A6E;display:flex;align-items:center;justify-content:center;margin-top:1px;">
+                            <i class="fas fa-check" style="color:#D4A017;font-size:0.6rem;"></i>
+                        </div>
+                        <span style="color:#0A1628;font-size:0.88rem;font-weight:500;"><?php echo $fi; ?></span>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <a href="<?php echo SITE_URL; ?>pages/about.php" style="display:inline-flex;align-items:center;gap:0.5rem;background:#0A1628;color:#fff;padding:0.8rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.88rem;text-decoration:none;" onmouseover="this.style.background='#1E3A6E'" onmouseout="this.style.background='#0A1628'">
+                    <i class="fas fa-arrow-right"></i> Learn More About Us
                 </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     4. PRODUCTS â€” Tabbed-style two-column cards
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<section style="background:#F5F8F5;padding:5rem 0;">
+
+<!-- ══ PRODUCTS / RATES ══ -->
+<section style="background:#F4F6FA;padding:5rem 0;">
     <div class="container-lg">
-        <div class="text-center mb-5">
-            <span style="display:inline-block;background:#EBF2ED;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:1rem;">Products</span>
-            <h2 style="font-size:1.9rem;font-weight:800;color:#1C2B22;">Deposits &amp; Loans at a Glance</h2>
-            <p style="color:#7A9485;max-width:500px;margin:0.75rem auto 0;font-size:0.93rem;">Competitive interest rates, flexible tenures â€” designed for every stage of your financial life.</p>
+        <div class="text-center mb-4">
+            <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.75rem;">Interest Rates</span>
+            <h2 style="font-size:1.75rem;font-weight:800;color:#0A1628;margin:0 0 0.5rem;">Competitive Rates for Members</h2>
+            <p style="color:#64748B;font-size:0.93rem;">Earn more on deposits · Pay less on loans</p>
         </div>
-
-        <div class="row g-4">
-            <!-- Deposits -->
-            <div class="col-lg-6">
-                <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(13,61,46,0.07);height:100%;">
-                    <div style="background:#0D3D2E;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.85rem;">
-                        <div style="width:40px;height:40px;background:rgba(184,115,51,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <i class="fas fa-piggy-bank" style="color:#B87333;"></i>
-                        </div>
-                        <h5 style="color:#fff;font-weight:700;margin:0;font-size:1rem;">Deposit Products</h5>
-                    </div>
-                    <div style="padding:1.5rem 1.75rem;">
-                        <?php
-                        $deposits_list = [
-                            ['name'=>'Savings Bank Deposit',         'rate'=>'3.00% p.a.',  'note'=>'3.50% for Senior Citizens'],
-                            ['name'=>'Fixed Deposit',                'rate'=>'Up to 8.00%', 'note'=>'8.50% for Senior Citizens'],
-                            ['name'=>'Kalyan Nidhi Recurring',       'rate'=>'Market Rate', 'note'=>'Monthly savings scheme'],
-                            ['name'=>'Yeshwant Pigmy Deposit',       'rate'=>'Market Rate', 'note'=>'Daily doorstep collection'],
-                            ['name'=>'Current Account',              'rate'=>'â€”',           'note'=>'For businesses & traders'],
-                        ];
-                        foreach($deposits_list as $i => $d):
-                        ?>
-                        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.85rem 0;<?php echo $i < count($deposits_list)-1 ? 'border-bottom:1px solid #EBF2ED;' : ''; ?>">
-                            <div style="display:flex;align-items:center;gap:0.75rem;">
-                                <div style="width:8px;height:8px;border-radius:50%;background:#B87333;flex-shrink:0;"></div>
-                                <div>
-                                    <div style="font-weight:600;color:#1C2B22;font-size:0.88rem;"><?php echo $d['name']; ?></div>
-                                    <div style="color:#7A9485;font-size:0.76rem;margin-top:1px;"><?php echo $d['note']; ?></div>
-                                </div>
-                            </div>
-                            <span style="background:#EBF2ED;color:#0D3D2E;font-size:0.76rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:20px;white-space:nowrap;flex-shrink:0;"><?php echo $d['rate']; ?></span>
-                        </div>
-                        <?php endforeach; ?>
-                        <a href="<?php echo SITE_URL; ?>pages/deposits.php" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.25rem;color:#0D3D2E;font-weight:700;font-size:0.88rem;text-decoration:none;" onmouseover="this.style.color='#B87333'" onmouseout="this.style.color='#0D3D2E'">
-                            View all deposit details <i class="fas fa-arrow-right"></i>
-                        </a>
+        <div style="display:flex;justify-content:center;margin-bottom:2rem;">
+            <div style="background:#fff;border:1px solid #E8EDF6;border-radius:50px;padding:4px;display:inline-flex;gap:4px;box-shadow:0 2px 12px rgba(10,22,40,0.06);">
+                <button onclick="switchTab('deposits-tab','loans-tab',this,document.getElementById('btn-loans'))" id="btn-deposits" style="padding:0.5rem 1.5rem;border-radius:50px;border:none;font-size:0.85rem;font-weight:700;cursor:pointer;background:#0A1628;color:#fff;transition:all 0.2s;">Deposits</button>
+                <button onclick="switchTab('loans-tab','deposits-tab',this,document.getElementById('btn-deposits'))" id="btn-loans" style="padding:0.5rem 1.5rem;border-radius:50px;border:none;font-size:0.85rem;font-weight:700;cursor:pointer;background:transparent;color:#64748B;transition:all 0.2s;">Loans</button>
+            </div>
+        </div>
+        <div id="deposits-tab">
+            <div class="row g-3">
+                <?php foreach([['Savings (General)','3.00% p.a.'],['Savings (Senior Citizen)','3.50% p.a.'],['Fixed Deposit – 1 Year','7.50% p.a.'],['Fixed Deposit – 2 Years','8.00% p.a.'],['Fixed Deposit – 3 Years','8.50% p.a.'],['Recurring Deposit','7.00% p.a.'],['Kalyan Nidhi Certificate','8.25% p.a.'],['Pigmy Daily','7.50% p.a.']] as $dr): ?>
+                <div class="col-md-6 col-lg-3">
+                    <div style="background:#fff;border-radius:12px;padding:1.25rem;border:1px solid #E8EDF6;display:flex;justify-content:space-between;align-items:center;height:100%;">
+                        <div style="display:flex;align-items:center;gap:0.65rem;"><div style="width:8px;height:8px;border-radius:50%;background:#D4A017;flex-shrink:0;"></div><span style="color:#0A1628;font-size:0.85rem;font-weight:600;"><?php echo $dr[0]; ?></span></div>
+                        <span style="color:#1E3A6E;font-weight:800;font-size:0.88rem;white-space:nowrap;margin-left:0.5rem;"><?php echo $dr[1]; ?></span>
                     </div>
                 </div>
+                <?php endforeach; ?>
             </div>
-
-            <!-- Loans -->
-            <div class="col-lg-6">
-                <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(13,61,46,0.07);height:100%;">
-                    <div style="background:#1A5C42;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.85rem;">
-                        <div style="width:40px;height:40px;background:rgba(184,115,51,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                            <i class="fas fa-hand-holding-usd" style="color:#B87333;"></i>
-                        </div>
-                        <h5 style="color:#fff;font-weight:700;margin:0;font-size:1rem;">Loan Products</h5>
-                    </div>
-                    <div style="padding:1.5rem 1.75rem;">
-                        <?php
-                        $loans_list = [
-                            ['name'=>'Gold Loan',                    'rate'=>'From 9.00%',  'note'=>'Quick disbursal, minimal docs'],
-                            ['name'=>'Housing Loan',                 'rate'=>'From 10.50%', 'note'=>'Construction & purchase'],
-                            ['name'=>'Cash Credit / Working Capital','rate'=>'As applicable','note'=>'For Industrial & MSME units'],
-                            ['name'=>'Over Draft Facility',          'rate'=>'As applicable','note'=>'Flexible limit-based credit'],
-                            ['name'=>'Personal / Vehicle Loan',      'rate'=>'From 11.00%', 'note'=>'2-wheeler & 4-wheeler financing'],
-                        ];
-                        foreach($loans_list as $i => $l):
-                        ?>
-                        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.85rem 0;<?php echo $i < count($loans_list)-1 ? 'border-bottom:1px solid #EBF2ED;' : ''; ?>">
-                            <div style="display:flex;align-items:center;gap:0.75rem;">
-                                <div style="width:8px;height:8px;border-radius:50%;background:#B87333;flex-shrink:0;"></div>
-                                <div>
-                                    <div style="font-weight:600;color:#1C2B22;font-size:0.88rem;"><?php echo $l['name']; ?></div>
-                                    <div style="color:#7A9485;font-size:0.76rem;margin-top:1px;"><?php echo $l['note']; ?></div>
-                                </div>
-                            </div>
-                            <span style="background:#EBF2ED;color:#0D3D2E;font-size:0.76rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:20px;white-space:nowrap;flex-shrink:0;"><?php echo $l['rate']; ?></span>
-                        </div>
-                        <?php endforeach; ?>
-                        <a href="<?php echo SITE_URL; ?>pages/loans.php" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.25rem;color:#0D3D2E;font-weight:700;font-size:0.88rem;text-decoration:none;" onmouseover="this.style.color='#B87333'" onmouseout="this.style.color='#0D3D2E'">
-                            View all loan details <i class="fas fa-arrow-right"></i>
-                        </a>
+            <div class="text-center mt-3"><a href="<?php echo SITE_URL; ?>pages/deposits.php" style="color:#1E3A6E;font-size:0.85rem;font-weight:700;text-decoration:none;">View All Deposit Schemes <i class="fas fa-arrow-right ms-1"></i></a></div>
+        </div>
+        <div id="loans-tab" style="display:none;">
+            <div class="row g-3">
+                <?php foreach([['Gold Loan','9.00% p.a.'],['Personal / Surety','13.00% p.a.'],['Housing Loan','10.50% p.a.'],['Vehicle – 2 Wheeler','11.00% p.a.'],['Vehicle – 4 Wheeler','11.50% p.a.'],['Cash Credit / OD','14.00% p.a.'],['MSME / Industrial','12.00% p.a.'],['Pigmy Loan','15.00% p.a.']] as $lr): ?>
+                <div class="col-md-6 col-lg-3">
+                    <div style="background:#fff;border-radius:12px;padding:1.25rem;border:1px solid #E8EDF6;display:flex;justify-content:space-between;align-items:center;height:100%;">
+                        <div style="display:flex;align-items:center;gap:0.65rem;"><div style="width:8px;height:8px;border-radius:50%;background:#D4A017;flex-shrink:0;"></div><span style="color:#0A1628;font-size:0.85rem;font-weight:600;"><?php echo $lr[0]; ?></span></div>
+                        <span style="color:#1E3A6E;font-weight:800;font-size:0.88rem;white-space:nowrap;margin-left:0.5rem;"><?php echo $lr[1]; ?></span>
                     </div>
                 </div>
+                <?php endforeach; ?>
             </div>
+            <div class="text-center mt-3"><a href="<?php echo SITE_URL; ?>pages/loans.php" style="color:#1E3A6E;font-size:0.85rem;font-weight:700;text-decoration:none;">View All Loan Products <i class="fas fa-arrow-right ms-1"></i></a></div>
         </div>
     </div>
 </section>
+<script>
+function switchTab(showId,hideId,activeBtn,inactiveBtn){
+    document.getElementById(showId).style.display='block';
+    document.getElementById(hideId).style.display='none';
+    activeBtn.style.background='#0A1628'; activeBtn.style.color='#fff';
+    inactiveBtn.style.background='transparent'; inactiveBtn.style.color='#64748B';
+}
+</script>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     5. OFFERS â€” Dynamic from DB (if any)
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<?php if (!empty($offers)): ?>
-<section style="background:#fff;padding:5rem 0;">
-    <div class="container-lg">
-        <div class="text-center mb-5">
-            <span style="display:inline-block;background:#EBF2ED;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:1rem;">Special Offers</span>
-            <h2 style="font-size:1.9rem;font-weight:800;color:#1C2B22;">Products &amp; Highlights</h2>
-        </div>
-        <div class="row g-4">
-            <?php foreach($offers as $offer): ?>
-            <div class="col-md-6 col-lg-3">
-                <div style="background:#F5F8F5;border:1px solid #D6E4DA;border-radius:16px;padding:2rem 1.5rem;height:100%;display:flex;flex-direction:column;transition:box-shadow 0.2s,transform 0.2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(13,61,46,0.12)';this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
-                    <div style="width:50px;height:50px;background:#0D3D2E;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
-                        <i class="<?php echo htmlspecialchars($offer['icon']); ?>" style="color:#B87333;font-size:1.3rem;"></i>
-                    </div>
-                    <h5 style="font-weight:700;color:#1C2B22;font-size:0.95rem;margin-bottom:0.5rem;"><?php echo htmlspecialchars($offer['title']); ?></h5>
-                    <p style="color:#7A9485;font-size:0.84rem;line-height:1.65;flex:1;margin-bottom:1.25rem;"><?php echo htmlspecialchars($offer['description']); ?></p>
-                    <a href="<?php echo htmlspecialchars($offer['link'] ?? SITE_URL.'pages/deposits.php'); ?>" style="display:inline-flex;align-items:center;gap:0.4rem;color:#0D3D2E;font-weight:700;font-size:0.84rem;text-decoration:none;" onmouseover="this.style.color='#B87333'" onmouseout="this.style.color='#0D3D2E'">
-                        Learn More <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     6. NOTICES â€” Card wall with date badge
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ══ NOTICES ══ -->
 <?php if (!empty($notices)): ?>
-<section style="background:#EBF2ED;padding:5rem 0;">
+<section style="background:#fff;padding:4.5rem 0;">
     <div class="container-lg">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex justify-content-between align-items-end mb-4">
             <div>
-                <span style="display:inline-block;background:#fff;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:0.75rem;">Announcements</span>
-                <h2 style="font-size:1.9rem;font-weight:800;color:#1C2B22;margin:0;">Latest News &amp; Notices</h2>
+                <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.6rem;">Latest</span>
+                <h2 style="font-size:1.7rem;font-weight:800;color:#0A1628;margin:0;">Notices &amp; Updates</h2>
             </div>
-            <?php if (count($notices) > 3): ?>
-            <a href="<?php echo SITE_URL; ?>pages/media.php#notices" style="display:inline-flex;align-items:center;gap:0.5rem;background:#0D3D2E;color:#fff;padding:0.65rem 1.4rem;border-radius:8px;font-weight:700;font-size:0.85rem;text-decoration:none;" onmouseover="this.style.background='#1A5C42'" onmouseout="this.style.background='#0D3D2E'">
-                All Notices <i class="fas fa-arrow-right"></i>
-            </a>
-            <?php endif; ?>
         </div>
+        <div class="row g-3">
+        <?php foreach(array_slice($notices,0,6) as $notice): ?>
+            <div class="col-md-6 col-lg-4">
+                <div style="background:#F4F6FA;border-radius:14px;padding:1.5rem;height:100%;border-top:3px solid #D4A017;cursor:pointer;transition:box-shadow 0.2s,transform 0.2s;" onclick="document.getElementById('nm-<?php echo $notice['id']; ?>').style.display='flex'" onmouseover="this.style.boxShadow='0 8px 24px rgba(10,22,40,0.1)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;">
+                        <span style="background:#0A1628;color:#D4A017;font-size:0.7rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:6px;white-space:nowrap;"><?php echo date('d M Y',strtotime($notice['created_at'])); ?></span>
+                        <?php if(!empty($notice['is_urgent'])): ?><span style="background:#FEF3C7;color:#92400E;font-size:0.68rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:20px;">Urgent</span><?php endif; ?>
+                    </div>
+                    <h6 style="font-weight:700;color:#0A1628;font-size:0.9rem;margin-bottom:0.5rem;line-height:1.4;"><?php echo htmlspecialchars($notice['title']); ?></h6>
+                    <p style="color:#64748B;font-size:0.82rem;line-height:1.6;margin:0;"><?php echo htmlspecialchars(substr($notice['content'],0,100)); ?>...</p>
+                </div>
+                <div id="nm-<?php echo $notice['id']; ?>" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,22,40,0.7);align-items:center;justify-content:center;padding:1rem;" onclick="if(event.target===this)this.style.display='none'">
+                    <div style="background:#fff;border-radius:16px;max-width:540px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+                        <div style="background:linear-gradient(135deg,#0A1628,#1E3A6E);padding:1.5rem 1.75rem;display:flex;justify-content:space-between;align-items:flex-start;">
+                            <h5 style="color:#fff;margin:0;font-weight:700;line-height:1.4;font-size:1rem;"><?php echo htmlspecialchars($notice['title']); ?></h5>
+                            <button onclick="this.closest('[id^=nm-]').style.display='none'" style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;flex-shrink:0;margin-left:1rem;">&times;</button>
+                        </div>
+                        <div style="padding:1.5rem 1.75rem;">
+                            <p style="color:#4A5568;line-height:1.8;font-size:0.93rem;margin:0;"><?php echo nl2br(htmlspecialchars($notice['content'])); ?></p>
+                            <p style="color:#94A3B8;font-size:0.78rem;margin-top:1rem;margin-bottom:0;">Posted: <?php echo date('d F Y',strtotime($notice['created_at'])); ?></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
+
+<!-- ══ OFFERS ══ -->
+<?php if (!empty($offers)): ?>
+<section style="background:#F4F6FA;padding:4.5rem 0;">
+    <div class="container-lg">
+        <div class="text-center mb-4">
+            <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.6rem;">Special</span>
+            <h2 style="font-size:1.7rem;font-weight:800;color:#0A1628;margin:0;">Current Offers</h2>
+        </div>
         <div class="row g-4">
-            <?php foreach(array_slice($notices, 0, 3) as $notice): ?>
+        <?php foreach(array_slice($offers,0,3) as $offer): ?>
             <div class="col-md-4">
-                <div style="background:#fff;border-radius:14px;padding:1.75rem;height:100%;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(13,61,46,0.06);border-top:4px solid #B87333;">
-                    <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;">
-                        <span style="background:#EBF2ED;color:#0D3D2E;font-size:0.72rem;font-weight:700;padding:0.3rem 0.75rem;border-radius:20px;">
-                            <i class="far fa-calendar-alt me-1"></i><?php echo date('d M Y', strtotime($notice['date_published'])); ?>
-                        </span>
+                <div style="background:#fff;border-radius:16px;overflow:hidden;height:100%;border:1px solid #E8EDF6;transition:box-shadow 0.2s,transform 0.2s;" onmouseover="this.style.boxShadow='0 12px 32px rgba(10,22,40,0.12)';this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
+                    <div style="height:5px;background:linear-gradient(90deg,#D4A017,#1E3A6E);"></div>
+                    <div style="padding:1.75rem;">
+                        <div style="width:44px;height:44px;border-radius:10px;background:#E8EDF6;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                            <i class="fas fa-tag" style="color:#1E3A6E;font-size:1rem;"></i>
+                        </div>
+                        <h5 style="font-weight:700;color:#0A1628;font-size:1rem;margin-bottom:0.5rem;"><?php echo htmlspecialchars($offer['title'] ?? $offer['name'] ?? 'Special Offer'); ?></h5>
+                        <p style="color:#64748B;font-size:0.84rem;line-height:1.7;margin:0;"><?php echo htmlspecialchars($offer['description'] ?? ''); ?></p>
                     </div>
-                    <h5 style="font-weight:700;color:#1C2B22;font-size:0.95rem;margin-bottom:0.75rem;line-height:1.4;"><?php echo htmlspecialchars($notice['title']); ?></h5>
-                    <p style="color:#7A9485;font-size:0.84rem;line-height:1.65;flex:1;margin-bottom:1.25rem;"><?php echo htmlspecialchars(truncateNotice(stripHtmlTags($notice['content']), 130)); ?></p>
-                    <button style="display:inline-flex;align-items:center;gap:0.4rem;background:transparent;border:1.5px solid #D6E4DA;color:#0D3D2E;padding:0.5rem 1rem;border-radius:7px;font-weight:700;font-size:0.82rem;cursor:pointer;transition:all 0.2s;"
-                        data-bs-toggle="modal" data-bs-target="#noticeModal<?php echo $notice['id']; ?>"
-                        onmouseover="this.style.background='#EBF2ED';this.style.borderColor='#0D3D2E'" onmouseout="this.style.background='transparent';this.style.borderColor='#D6E4DA'">
-                        Read Full Notice <i class="fas fa-arrow-right"></i>
-                    </button>
                 </div>
             </div>
-            <?php endforeach; ?>
+        <?php endforeach; ?>
         </div>
     </div>
 </section>
-
-<!-- Notice Modals -->
-<?php foreach($notices as $notice): ?>
-<div class="modal fade" id="noticeModal<?php echo $notice['id']; ?>" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header" style="background:linear-gradient(135deg,#0D3D2E,#2E8B63);border:none;">
-                <h5 class="modal-title text-white"><i class="fas fa-bell me-2" style="color:#B87333;"></i><?php echo htmlspecialchars($notice['title']); ?></h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body" style="padding:2rem;">
-                <p style="color:#7A9485;font-size:0.82rem;margin-bottom:1.25rem;"><i class="fas fa-calendar-alt me-1"></i>Published on <?php echo formatNoticeDate($notice['date_published']); ?></p>
-                <div class="notice-content"><?php echo $notice['content']; ?></div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-<?php endforeach; ?>
 <?php endif; ?>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     7. DOWNLOADS â€” Row list style
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+
+<!-- ══ DOWNLOADS ══ -->
 <?php if (!empty($downloads)): ?>
-<section style="background:#fff;padding:5rem 0;">
+<section style="background:#fff;padding:4.5rem 0;">
     <div class="container-lg">
-        <div class="row align-items-center mb-4">
-            <div class="col">
-                <span style="display:inline-block;background:#EBF2ED;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:0.75rem;">Resources</span>
-                <h2 style="font-size:1.9rem;font-weight:800;color:#1C2B22;margin:0;">Downloads &amp; Forms</h2>
-            </div>
-            <div class="col-auto">
-                <a href="<?php echo SITE_URL; ?>pages/media.php" style="display:inline-flex;align-items:center;gap:0.4rem;color:#0D3D2E;font-weight:700;font-size:0.85rem;text-decoration:none;" onmouseover="this.style.color='#B87333'" onmouseout="this.style.color='#0D3D2E'">View all <i class="fas fa-arrow-right"></i></a>
-            </div>
+        <div class="mb-4">
+            <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.6rem;">Resources</span>
+            <h2 style="font-size:1.7rem;font-weight:800;color:#0A1628;margin:0;">Downloads</h2>
         </div>
-        <div class="row g-3">
-            <?php foreach($downloads as $dl): ?>
-            <div class="col-md-6">
-                <div style="display:flex;align-items:center;gap:1.25rem;background:#F5F8F5;border:1px solid #D6E4DA;border-radius:12px;padding:1.1rem 1.5rem;transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 4px 16px rgba(13,61,46,0.1)'" onmouseout="this.style.boxShadow='none'">
-                    <div style="width:46px;height:46px;background:#FEE2E2;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <i class="fas fa-file-pdf" style="color:#DC2626;font-size:1.2rem;"></i>
+        <div style="border:1px solid #E8EDF6;border-radius:16px;overflow:hidden;">
+        <?php foreach(array_slice($downloads,0,5) as $i => $dl):
+            $fname = $dl['file_name'] ?? $dl['filename'] ?? $dl['title'] ?? 'Download';
+            $fpath = $dl['file_path'] ?? $dl['filepath'] ?? '';
+        ?>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;<?php echo $i>0?'border-top:1px solid #E8EDF6;':''; ?>background:<?php echo $i%2===0?'#fff':'#F4F6FA'; ?>;">
+                <div style="display:flex;align-items:center;gap:0.85rem;">
+                    <div style="width:38px;height:38px;border-radius:8px;background:#1E3A6E;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="fas fa-file-pdf" style="color:#D4A017;font-size:0.9rem;"></i>
                     </div>
-                    <div style="flex:1;min-width:0;">
-                        <div style="font-weight:700;color:#1C2B22;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?php echo htmlspecialchars($dl['title']); ?></div>
-                        <?php if(!empty($dl['category'])): ?>
-                        <span style="background:#EBF2ED;color:#0D3D2E;font-size:0.7rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:20px;display:inline-block;margin-top:4px;"><?php echo htmlspecialchars($dl['category']); ?></span>
-                        <?php endif; ?>
-                    </div>
-                    <a href="<?php echo SITE_URL; ?>admin/downloads.php?action=download&id=<?php echo $dl['id']; ?>" style="display:inline-flex;align-items:center;gap:0.4rem;background:#0D3D2E;color:#fff;padding:0.5rem 1rem;border-radius:7px;font-weight:700;font-size:0.78rem;text-decoration:none;flex-shrink:0;" onmouseover="this.style.background='#1A5C42'" onmouseout="this.style.background='#0D3D2E'">
-                        <i class="fas fa-download"></i> Download
-                    </a>
+                    <span style="color:#0A1628;font-weight:600;font-size:0.88rem;"><?php echo htmlspecialchars($fname); ?></span>
                 </div>
+                <a href="<?php echo SITE_URL . 'uploads/downloads/' . htmlspecialchars(basename($fpath)); ?>" download style="display:inline-flex;align-items:center;gap:0.4rem;background:#0A1628;color:#fff;padding:0.45rem 1rem;border-radius:6px;font-size:0.78rem;font-weight:700;text-decoration:none;" onmouseover="this.style.background='#1E3A6E'" onmouseout="this.style.background='#0A1628'">
+                    <i class="fas fa-download"></i> Download
+                </a>
             </div>
-            <?php endforeach; ?>
+        <?php endforeach; ?>
         </div>
     </div>
 </section>
 <?php endif; ?>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     8. GALLERY â€” Masonry-style grid
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+
+<!-- ══ GALLERY ══ -->
 <?php if (!empty($gallery)): ?>
-<section style="background:#F5F8F5;padding:5rem 0;">
+<section style="background:#F4F6FA;padding:4.5rem 0;">
     <div class="container-lg">
         <div class="text-center mb-4">
-            <span style="display:inline-block;background:#fff;color:#0D3D2E;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:30px;margin-bottom:0.75rem;">Photo Gallery</span>
-            <h2 style="font-size:1.9rem;font-weight:800;color:#1C2B22;">Our Bank &amp; Events</h2>
+            <span style="display:inline-block;background:#E8EDF6;color:#1E3A6E;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:0.6rem;">Gallery</span>
+            <h2 style="font-size:1.7rem;font-weight:800;color:#0A1628;margin:0;">Our Bank in Pictures</h2>
         </div>
         <div class="row g-3">
-            <?php foreach($gallery as $img):
-                $img_full_path = __DIR__ . '/' . $img['image_path'];
-                $img_url = SITE_URL . $img['image_path'];
-            ?>
-            <div class="col-6 col-md-4">
-                <div style="border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#D6E4DA;">
-                    <?php if(!empty($img['image_path']) && file_exists($img_full_path)): ?>
-                    <img src="<?php echo htmlspecialchars($img_url); ?>" alt="<?php echo htmlspecialchars($img['alt_text'] ?? $img['title']); ?>" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <?php else: ?>
-                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-image" style="font-size:2rem;color:#7A9485;"></i></div>
-                    <?php endif; ?>
-                    <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(13,61,46,0.75),transparent);padding:1rem 0.85rem 0.75rem;">
-                        <div style="color:#fff;font-size:0.78rem;font-weight:600;"><?php echo htmlspecialchars($img['title']); ?></div>
-                    </div>
+        <?php foreach(array_slice($gallery,0,8) as $img):
+            $src = SITE_URL . 'uploads/gallery/' . htmlspecialchars(basename($img['image_path'] ?? $img['filename'] ?? ''));
+        ?>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div style="border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative;">
+                    <img src="<?php echo $src; ?>" alt="<?php echo htmlspecialchars($img['title'] ?? 'Gallery'); ?>" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
                 </div>
             </div>
-            <?php endforeach; ?>
+        <?php endforeach; ?>
+        </div>
+        <div class="text-center mt-3">
+            <a href="<?php echo SITE_URL; ?>pages/media.php" style="color:#1E3A6E;font-size:0.88rem;font-weight:700;text-decoration:none;">View Full Gallery <i class="fas fa-arrow-right ms-1"></i></a>
         </div>
     </div>
 </section>
 <?php endif; ?>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     9. CONTACT STRIP â€” Horizontal 3-col + map placeholder
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<section style="background:linear-gradient(135deg,#0D3D2E,#1A5C42);padding:5rem 0;">
+
+<!-- ══ CONTACT STRIP ══ -->
+<section style="background:linear-gradient(150deg,#0A1628,#1E3A6E,#0A1628);padding:4rem 0;">
     <div class="container-lg">
-        <div class="text-center mb-4">
-            <h2 style="color:#fff;font-size:1.9rem;font-weight:800;margin-bottom:0.5rem;">Get in Touch</h2>
-            <p style="color:rgba(255,255,255,0.65);font-size:0.93rem;margin:0;">We're here Mondayâ€“Saturday, 10 AM to 5 PM</p>
-        </div>
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-4">
-                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:2rem;text-align:center;">
-                    <div style="width:56px;height:56px;background:#B87333;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
-                        <i class="fas fa-phone-alt" style="color:#fff;font-size:1.3rem;"></i>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-4 text-center text-lg-start">
+                <h2 style="font-size:1.7rem;font-weight:800;color:#fff;margin-bottom:0.5rem;">Get in Touch</h2>
+                <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:1.5rem;">Our team is ready to assist you with all your banking needs.</p>
+                <a href="<?php echo SITE_URL; ?>pages/contact.php" style="display:inline-flex;align-items:center;gap:0.5rem;background:#D4A017;color:#0A1628;padding:0.8rem 1.75rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;" onmouseover="this.style.background='#E6B220'" onmouseout="this.style.background='#D4A017'">
+                    <i class="fas fa-paper-plane"></i> Contact Us
+                </a>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <?php foreach([['fa-map-marker-alt','Address','944-945, Guruwar Peth Chikodi, Belagavi, Karnataka 591201'],['fa-phone','Phone','+91 83382 73169 &nbsp;|&nbsp; +91 84949 03886'],['fa-envelope','Email','shantappanna@mirajibank.com']] as $ci): ?>
+                    <div class="col-md-4">
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.25rem;text-align:center;">
+                            <div style="width:44px;height:44px;border-radius:10px;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;">
+                                <i class="fas <?php echo $ci[0]; ?>" style="color:#D4A017;font-size:1rem;"></i>
+                            </div>
+                            <div style="color:rgba(255,255,255,0.5);font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;"><?php echo $ci[1]; ?></div>
+                            <div style="color:#fff;font-size:0.82rem;line-height:1.5;"><?php echo $ci[2]; ?></div>
+                        </div>
                     </div>
-                    <h6 style="color:#B87333;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">Call Us</h6>
-                    <a href="tel:+918338273169" style="color:#fff;font-weight:600;font-size:0.93rem;display:block;text-decoration:none;margin-bottom:0.3rem;">+91 83382 73169</a>
-                    <a href="tel:+918494903886" style="color:rgba(255,255,255,0.65);font-size:0.88rem;display:block;text-decoration:none;">+91 84949 03886</a>
+                    <?php endforeach; ?>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:2rem;text-align:center;">
-                    <div style="width:56px;height:56px;background:#B87333;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
-                        <i class="fas fa-envelope" style="color:#fff;font-size:1.3rem;"></i>
-                    </div>
-                    <h6 style="color:#B87333;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">Email Us</h6>
-                    <a href="mailto:shantappanna@mirajibank.com" style="color:#fff;font-weight:600;font-size:0.88rem;display:block;text-decoration:none;word-break:break-all;">shantappanna@mirajibank.com</a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:2rem;text-align:center;">
-                    <div style="width:56px;height:56px;background:#B87333;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
-                        <i class="fas fa-map-marker-alt" style="color:#fff;font-size:1.3rem;"></i>
-                    </div>
-                    <h6 style="color:#B87333;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">Visit Us</h6>
-                    <p style="color:#fff;font-weight:600;font-size:0.9rem;margin:0;line-height:1.6;">944-945, Guruwar Peth<br>Chikodi, Belagavi 591201</p>
-                </div>
-            </div>
-        </div>
-        <div class="text-center mt-4">
-            <a href="<?php echo SITE_URL; ?>pages/contact.php" style="display:inline-flex;align-items:center;gap:0.5rem;background:#B87333;color:#fff;padding:0.8rem 2rem;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;" onmouseover="this.style.background='#CC8A4A'" onmouseout="this.style.background='#B87333'">
-                <i class="fas fa-paper-plane"></i> Send Us a Message
-            </a>
         </div>
     </div>
 </section>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
-

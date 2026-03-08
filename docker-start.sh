@@ -38,7 +38,7 @@ for i in $(seq 1 30); do
     sleep 2
 done
 
-DB_NAME_LOCAL="${DB_NAME:-bank_db}"
+DB_NAME_LOCAL="${DB_NAME:-bank_db_copy_2}"
 DB_USER_LOCAL="${DB_USER:-bankuser}"
 DB_PASS_LOCAL="${DB_PASS:-bankpass}"
 
